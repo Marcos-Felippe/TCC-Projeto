@@ -1,0 +1,26 @@
+services:
+  # Broker MQTT Principal
+  mosquitto:
+    image: eclipse-mosquitto:latest
+    container_name: mqtt-broker
+    hostname: mqtt-broker
+    restart: unless-stopped
+    
+    ports:
+      # MQTT padrão (com TLS)
+      - "8883:8883"   # MQTT com TLS
+      - "8884:8884"   # MQTT WebSocket com TLS
+      # Sem TLS (apenas para desenvolvimento interno)
+      - "1883:1883"   # MQTT sem TLS
+      - "8084:8080"   # MQTT WebSocket sem TLS
+      
+    volumes:
+      # Configurações
+      - ./mosquitto/config:/mosquitto/config
+      - ./mosquitto/data:/mosquitto/data
+      - ./mosquitto/log:/mosquitto/log
+      # Certificados SSL
+      - ./ssl:/mosquitto/ssl
+      
+    #environment:
+    #  - TZ=America/Sao_Paulo

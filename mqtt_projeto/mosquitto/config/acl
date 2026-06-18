@@ -1,0 +1,31 @@
+# Arquivo: ./mosquitto/config/acl
+
+# Usuário React.js (Frontend) - Apenas leitura de sensores e comandos limitados
+user react_user
+topic read planta/equipamentos/maquina1/sensores
+topic read planta/equipamentos/maquina1/atuadores
+topic write planta/equipamentos/maquina1/comandos
+
+# Usuário ESP32 (Dispositivo) - Leitura/escrita completa na sua área
+user esp32_user
+topic write planta/equipamentos/maquina1/sensores
+topic write planta/equipamentos/maquina1/atuadores
+topic read planta/equipamentos/maquina1/comandos
+
+# Usuário React.js (Frontend) - Apenas leitura de sensores e comandos limitados
+user react_user
+topic read planta/equipamentos/maquina1/sensores
+topic read planta/equipamentos/maquina1/atuadores
+topic write planta/equipamentos/maquina1/comandos
+
+# Usuário API (Backend) - Apenas leitura de sensores
+user api_user
+topic read planta/equipamentos/maquina1/sensores
+
+# Usuário Middleware (Backend) - Apenas leitura de sensores
+user middleware_user
+topic read planta/equipamentos/maquina1/sensores
+
+# Administrador - Acesso total
+user admin
+topic readwrite #

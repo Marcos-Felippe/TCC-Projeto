@@ -1,0 +1,5 @@
+#Teste inicial do broker
+
+mosquitto_sub -h localhost -p 1883 -t "planta/equipamentos/motor1/dados" -u "react_user" -P "senha_segura_react"
+
+mosquitto_pub -h localhost -p 1883 -t "planta/equipamentos/motor1/dados" -u "esp32_user" -P "senha_segura_esp32" -m "Teste 1..."
